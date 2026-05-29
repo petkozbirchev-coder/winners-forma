@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Форма за обява – Winners Reality</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.4.0/tabler-icons.min.css" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C09B3A;
+    --gold-light: rgba(192,155,58,.12);
+    --dark: #111111;
+    --bg: #F9F8F6;
+    --surface: #FFFFFF;
+    --border: #E2DFD8;
+    --border-focus: #C09B3A;
+    --text: #1A1A1A;
+    --text-muted: #6B6760;
+    --text-hint: #9B9790;
+    --radius: 8px;
+    --radius-lg: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+    --shadow-lg: 0 4px 16px rgba(0,0,0,.08);
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page { max-width: 780px; margin: 0 auto; }
+
+  /* Header */
+  .site-header {
+    background: var(--dark);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+    box-shadow: var(--shadow-lg);
+  }
+  .logo-area { display: flex; align-items: center; gap: 12px; }
+  .logo-box {
+    width: 42px; height: 42px;
+    background: var(--gold);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 700; color: var(--dark); letter-spacing: -1px;
+  }
+  .logo-text h1 { color: #fff; font-size: 16px; font-weight: 600; }
+  .logo-text p { color: rgba(255,255,255,.5); font-size: 12px; margin-top: 1px; }
+  .header-badge {
+    background: rgba(192,155,58,.15);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(192,155,58,.3);
+    letter-spacing: .04em;
+  }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+  }
+
+  /* Section heading */
+  .sh {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+  }
+  .sh i { font-size: 15px; color: var(--gold); }
+
+  /* Fields */
+  .f { margin-bottom: 12px; }
+  .f label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .f input, .f select, .f textarea {
+    width: 100%;
+    font-size: 13.5px;
+    font-family: inherit;
+    padding: 8px 11px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .f input:focus, .f select:focus, .f textarea:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px var(--gold-light);
+  }
+  .f input::placeholder, .f textarea::placeholder { color: var(--text-hint); }
+  .f textarea { resize: vertical; min-height: 76px; line-height: 1.6; }
+  .f select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B6760' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 30px; cursor: pointer; }
+  .f .hint { font-size: 11px; color: var(--text-hint); margin-top: 3px; }
+  .f input[readonly] { background: var(--bg); color: var(--text-muted); cursor: default; }
+
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .g4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; }
+
+  @media (max-width: 560px) {
+    .g2, .g3, .g4 { grid-template-columns: 1fr 1fr; }
+    .g4 { grid-template-columns: 1fr 1fr; }
+    body { padding: 1rem .75rem 3rem; }
+    .card { padding: 1.1rem 1.1rem; }
+    .site-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  }
+
+  /* Pills */
+  .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill {
+    padding: 5px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 12.5px;
+    cursor: pointer;
+    color: var(--text-muted);
+    background: var(--surface);
+    transition: all .12s;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .pill.on { background: var(--dark); color: var(--gold); border-color: var(--dark); font-weight: 500; }
+  .pill:hover:not(.on) { border-color: var(--gold); color: var(--text); }
+
+  /* Checkboxes */
+  .cbgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin-top: 4px; }
+  .cb { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text); cursor: pointer; padding: 3px 0; }
+  .cb input[type=checkbox] { width: 14px; height: 14px; accent-color: var(--gold); cursor: pointer; flex-shrink: 0; }
+
+  /* Highlights */
+  .hl-list { display: flex; flex-direction: column; gap: 7px; }
+  .hl-item { display: flex; align-items: center; gap: 7px; }
+  .hl-item::before { content: "✅"; font-size: 14px; flex-shrink: 0; }
+  .hl-item input { flex: 1; }
+  .del-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-hint); padding: 4px; border-radius: 5px;
+    display: flex; align-items: center; flex-shrink: 0;
+    transition: color .12s;
+  }
+  .del-btn:hover { color: #dc3545; }
+  .add-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; color: var(--gold);
+    background: none; border: 1px dashed var(--gold);
+    border-radius: var(--radius); padding: 6px 14px;
+    cursor: pointer; margin-top: 6px; font-family: inherit;
+    transition: background .12s;
+  }
+  .add-btn:hover { background: var(--gold-light); }
+
+  /* Buttons */
+  .btn-gen {
+    width: 100%; padding: 13px;
+    background: var(--dark); color: var(--gold);
+    border: none; border-radius: var(--radius);
+    font-size: 15px; font-weight: 600; font-family: inherit;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px;
+    transition: opacity .15s; letter-spacing: .02em;
+  }
+  .btn-gen:hover { opacity: .87; }
+  .btn-gen i { font-size: 18px; }
+
+  .btn-copy {
+    width: 100%; padding: 10px;
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    font-size: 13px; font-family: inherit;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
+    margin-top: 8px; transition: background .12s;
+  }
+  .btn-copy:hover { background: var(--bg); }
+  .btn-copy.done { color: #198754; border-color: #198754; }
+
+  /* Preview */
+  .preview-box {
+    margin-top: 1.25rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem 1.6rem;
+    white-space: pre-wrap;
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--text);
+    display: none;
+  }
+  .preview-box.vis { display: block; }
+
+  .req { color: var(--gold); }
+
+  /* Price row */
+  .price-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .price-row { grid-template-columns: 1fr 1fr; } }
+
+  /* Footer */
+  .page-footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--text-hint);
+    margin-top: 2rem;
+  }
+  .page-footer strong { color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="site-header">
+    <div class="logo-area">
+      <div class="logo-box">WR</div>
+      <div class="logo-text">
+        <h1>Winners Reality</h1>
+        <p>Форма за публикуване на обява</p>
+      </div>
+    </div>
+    <div class="header-badge">Само за брокери</div>
+  </div>
+
+  <!-- 1. Тип оферта -->
+  <div class="card">
+    <div class="sh"><i class="ti ti-tag"></i> Тип оферта и сделка</div>
+    <div class="g2">
+      <div class="f">
+        <label>Характер на офертата</label>
+        <div class="pills" id="offerType">
+          <div class="pill on" data-val="ЕКСКЛУЗИВ">⭐ Ексклузивна</div>
+          <div class="pill" data-val="СПЕЦИАЛНА ОФЕРТА">🔥 Специална</div>
+          <div class="pill" data-val="ОФЕРТА">Стандартна</div>
+        </div>
+      </div>
+      <div class="f">
+        <label>Вид сделка</label>
+        <div class="pills" id="dealType">
+          <div class="pill on" data-val="Продава">Продажба</div>
+          <div class="pill" data-val="Дава под наем">Наем</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Основна информация -->
+  <div class="card">
+    <div class="sh"><i class="ti ti-home"></i> Основна информация</div>
+    <div class="g2">
+      <div class="f">
+        <label>Тип имот <span class="req">*</span></label>
+        <select id="propType">
+          <option value="">– избери –</option>
+          <optgroup label="Жилищни">
+            <option>Едностаен апартамент</option>
+            <option>Двустаен апартамент</option>
+            <option>Тристаен апартамент</option>
+            <option>Четиристаен апартамент</option>
+            <option>Многостаен апартамент</option>
+            <option>Мезонет</option>
+            <option>Студио / Гарсониера</option>
+            <option>Ателе / Таванско</option>
+          </optgroup>
+          <optgroup label="Къщи">
+            <option>Къща</option>
+            <option>Вила</option>
+            <option>Етаж от къща</option>
+          </optgroup>
+          <optgroup label="Търговски">
+            <option>Офис</option>
+            <option>Магазин</option>
+            <option>Склад / Хале</option>
+            <option>Хотел / Хостел</option>
+          </optgroup>
+          <optgroup label="Земя">
+            <option>Парцел / УПИ</option>
+            <option>Земеделска земя</option>
+          </optgroup>
+          <optgroup label="Паркиране">
+            <option>Гараж</option>
+            <option>Паркомясто</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="f">
+        <label>Брой стаи</label>
+        <select id="rooms">
+          <option value="">–</option>
+          <option>Едностаен (1+1)</option>
+          <option>Двустаен (2+1)</option>
+          <option>Тристаен (3+1)</option>
+          <option>Четиристаен (4+1)</option>
+          <option>Многостаен (5+)</option>
+          <option>Студио</option>
+        </select>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="f">
+        <label>Град <span class="req">*</span></label>
+        <input type="text" id="city" placeholder="напр. София, Пловдив, Бургас..." />
+      </div>
+      <div class="f">
+        <label>Квартал / Район <span class="req">*</span></label>
+        <input type="text" id="district" placeholder="напр. Лозенец, Меден рудник..." />
+      </div>
+    </div>
+    <div class="g2">
+      <div class="f">
+        <label>Жилищен комплекс / Сграда</label>
+        <input type="text" id="complex" placeholder="напр. GardenResidence, Sofia Capital..." />
+      </div>
+      <div class="f">
+        <label>Адрес / Улица</label>
+        <input type="text" id="address" placeholder="напр. бул. Ломско шосе 25" />
+      </div>
+    </div>
+    <div class="f">
+      <label>Основно предимство (за заглавието)</label>
+      <input type="text" id="mainPerk" placeholder="напр. панорамна гледка, без комисионна, южно изложение..." />
+      <div class="hint">Появява се директно в заглавието на обявата</div>
+    </div>
+  </div>
+
+  <!-- 3. Площ -->
+  <div class="card">
+    <div class="sh"><i class="ti ti-ruler-measure"></i> Площ и параметри</div>
+    <div class="g4">
+      <div class="f">
+        <label>Обща площ (м²) <span class="req">*</span></label>
+        <input type="text" id="areaTotal" placeholder="96.35" />
+      </div>
+      <div class="f">
+        <label>Чиста площ (м²)</label>
+        <input type="text" id="areaNet" placeholder="82.66" />
+      </div>
+      <div class="f">
+        <label>Общи части (м²)</label>
+        <input type="text" id="areaCommon" placeholder="13.69" />
+      </div>
+      <div class="f">
+        <label>Склад (м²)</label>
+        <input type="text" id="areaStorage" placeholder="напр. 4.5" />
+      </div>
+    </div>
+    <div class="g3">
+      <div class="f">
+        <label>Етаж</label>
+        <input type="text" id="floor" placeholder="напр. 5" />
+      </div>
+      <div class="f">
+        <label>Общо етажи в сградата</label>
+        <input type="text" id="totalFloors" placeholder="напр. 7" />
+      </div>
+      <div class="f">
+        <label>Изложение</label>
+        <input type="text" id="exposure" placeholder="напр. юг, изток-запад" />
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Строителство -->
+  <div class="card">
+    <div class="sh"><i class="ti ti-building"></i> Строителство и конструкция</div>
+    <div class="g3">
+      <div class="f">
+        <label>Тип конструкция</label>
+        <select id="constType">
+          <option value="">– избери –</option>
+          <option>Тухла</option>
+          <option>Панел</option>
+          <option>ЕПК</option>
+          <option>Гредоред</option>
+          <option>Метална конструкция</option>
+          <option>Монолит</option>
+        </select>
+      </div>
+      <div class="f">
+        <label>Година на строеж</label>
+        <input type="text" id="buildYear" placeholder="напр. 2024 или 1985" />
+      </div>
+      <div class="f">
+        <label>Брой апартаменти в сграда</label>
+        <input type="text" id="totalApts" placeholder="напр. 24" />
+      </div>
+    </div>
+    <div class="g3">
+      <div class="f">
+        <label>Акт на сградата</label>
+        <select id="actStage">
+          <option value="">– избери –</option>
+          <option>Акт 14</option>
+          <option>Акт 15</option>
+          <option>Акт 16 (въведена в експлоатация)</option>
+          <option>В строеж</option>
+          <option>Идеен проект</option>
+        </select>
+      </div>
+      <div class="f">
+        <label>Въвеждане в експлоатация</label>
+        <input type="text" id="actDate" placeholder="напр. лято 2027, Q4 2026" />
+      </div>
+      <div class="f">
+        <label>Специфика на строителните материали</label>
+        <input type="text" id="buildMaterials" placeholder="напр. тухла WIENERBERGER, EPS 10 см..." />
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Разпределение -->
+  <div class="card">
+    <div class="sh"><i class="ti ti-layout-2"></i> Разпределение</div>
+    <div class="f">
+      <label>Описание на разпределението</label>
+      <textarea id="layout" placeholder="напр. Просторна дневна с кухненски бокс 25.70 кв.м, две спални, баня с тоалетна, отделна тоалетна, тераса и склад."></textarea>
+    </div>
+    <div class="g3">
+      <div class="f">
+        <label>Брой спални</label>
+        <select id="bedrooms">
+          <option value="">–</option>
+          <option>1 спалня</option>
+          <option>2 спални</option>
+          <option>3 спални</option>
+          <option>4+ спални</option>
+        </select>
+      </div>
+      <div class="f">
+        <label>Тераси</label>
+        <select id="terraces">
+          <option value="">–</option>
+          <option>Без тераса</option>
+          <option>1 тераса</option>
+          <option>2 тераси</option>
+          <option>3+ тераси</option>
+        </select>
+      </div>
+      <div class="f">
+        <label>Бани / Тоалетни</label>
+        <input type="text" id="bathrooms" placeholder="напр. 1 баня + 1 WC" />
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Завършеност -->
+  <div class="card">
+    <div class="sh"><i class="ti ti-home-check"></i> Завършеност и оборудване</div>
+    <div class="g2">
+      <div class="f">
+        <label>Степен на завършеност</label>
+        <select id="finish">
+          <option value="">– избери –</option>
+          <option>До ключ</option>
+          <option>На груб строеж</option>
+          <option>Замазки и мазилки</option>
+          <option>Частично обзаведен</option>
+          <option>Напълно обзаведен и оборудван</option>
+        </select>
+      </div>
+      <div class="f">
+        <label>Отопление</label>
+        <select id="heating">
+          <option value="">– избери –</option>
+          <option>ТЕЦ</option>
+          <option>Газ</option>
+          <option>Климатици</option>
+          <option>Топлопомпа</option>
+          <option>Подово отопление</option>
+          <option>Комбинирано</option>
+          <option>Без отопление</option>
+        </select>
+      </div>
+    </div>
+    <div class="f">
+      <label>Удобства в жилището</label>
+      <div class="cbgrid" id="aptFeatures">
+        <label class="cb"><input type="checkbox" /> Климатик</label>
+        <label class="cb"><input type="checkbox" /> Кухня оборудвана</label>
+        <label class="cb"><input type="checkbox" /> Перилна машина</label>
+        <label class="cb"><input type="checkbox" /> Съдомиялна</label>
+        <label class="cb"><input type="checkbox" /> Подово отопление</label>
+        <label class="cb"><input type="checkbox" /> Камина</label>
+        <label class="cb"><input type="checkbox" /> Сигнална система</label>
+        <label class="cb"><input type="checkbox" /> Интернет / Кабелна</label>
+        <label class="cb"><input type="checkbox" /> Обзаведен</label>
+        <label class="cb"><input type="checkbox" /> Гардероб / Килер</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Сграда -->
+  <div class="card">
+    <div class="sh"><i class="ti ti-building-skyscraper"></i> Сграда и комплекс</div>
+    <div class="f">
+      <label>Описание на сградата / комплекса</label>
+      <textarea id="building" placeholder="напр. Затворен жилищен комплекс с 6 000 м² зелени площи, контролиран достъп, подземен паркинг..."></textarea>
+    </div>
+    <div class="f">
+      <label>Удобства в сградата</label>
+      <div class="cbgrid" id="bldFeatures">
+        <label class="cb"><input type="checkbox" /> Асансьор</label>
+        <label class="cb"><input type="checkbox" /> Подземен паркинг</label>
+        <label class="cb"><input type="checkbox" /> Наземен паркинг</label>
+        <label class="cb"><input type="checkbox" /> Гараж</label>
+        <label class="cb"><input type="checkbox" /> Контролиран достъп</label>
+        <label class="cb"><input type="checkbox" /> Охрана 24/7</label>
+        <label class="cb"><input type="checkbox" /> Зелени площи</label>
+        <label class="cb"><input type="checkbox" /> Детска площадка</label>
+        <label class="cb"><input type="checkbox" /> Фитнес / СПА</label>
+        <label class="cb"><input type="checkbox" /> Басейн</label>
+        <label class="cb"><input type="checkbox" /> Търговски обекти</label>
+        <label class="cb"><input type="checkbox" /> Рецепция</label>
+        <label class="cb"><input type="checkbox" /> Видеонаблюдение</label>
+        <label class="cb"><input type="checkbox" /> Саниран</label>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="f">
+        <label>Паркиране</label>
+        <select id="parking">
+          <option value="">– избери –</option>
+          <option>Включено в цената (гараж)</option>
+          <option>Включено в цената (паркомясто)</option>
+          <option>По договаряне (гараж или паркомясто)</option>
+          <option>Без паркиране</option>
+          <option>Улично паркиране</option>
+        </select>
+      </div>
+      <div class="f">
+        <label>Брой жилища в комплекса</label>
+        <input type="text" id="complexApts" placeholder="напр. 600" />
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Локация -->
+  <div class="card">
+    <div class="sh"><i class="ti ti-map-pin"></i> Локация</div>
+    <div class="f">
+      <label>Описание на района</label>
+      <textarea id="area" placeholder="напр. Перспективна зона с модерна инфраструктура. В близост до метро, училища и паркове."></textarea>
+    </div>
+    <div class="f">
+      <label>Близост до</label>
+      <div class="cbgrid" id="nearbyFeatures">
+        <label class="cb"><input type="checkbox" /> Метро</label>
+        <label class="cb"><input type="checkbox" /> Автобусна спирка</label>
+        <label class="cb"><input type="checkbox" /> Трамвай</label>
+        <label class="cb"><input type="checkbox" /> Училища</label>
+        <label class="cb"><input type="checkbox" /> Детски градини</label>
+        <label class="cb"><input type="checkbox" /> Магазини</label>
+        <label class="cb"><input type="checkbox" /> Парк</label>
+        <label class="cb"><input type="checkbox" /> Бизнес зона</label>
+        <label class="cb"><input type="checkbox" /> Болница</label>
+        <label class="cb"><input type="checkbox" /> Спортен комплекс</label>
+        <label class="cb"><input type="checkbox" /> Морски бряг</label>
+        <label class="cb"><input type="checkbox" /> Ски писта</label>
+      </div>
+    </div>
+    <div class="f">
+      <label>Разстояния / Транспорт</label>
+      <input type="text" id="distances" placeholder="напр. 150 м от метро, 5 мин. до центъра с кола" />
+    </div>
+  </div>
+
+  <!-- 9. Акценти -->
+  <div class="card">
+    <div class="sh"><i class="ti ti-star"></i> Ключови акценти</div>
+    <div class="hl-list" id="highlights">
+      <div class="hl-item">
+        <input type="text" placeholder="напр. Панорамна гледка към Витоша" />
+        <button class="del-btn" onclick="delHL(this)" aria-label="Премахни"><i class="ti ti-x" style="font-size:15px"></i></button>
+      </div>
+      <div class="hl-item">
+        <input type="text" placeholder="напр. Без комисионна за купувача" />
+        <button class="del-btn" onclick="delHL(this)" aria-label="Премахни"><i class="ti ti-x" style="font-size:15px"></i></button>
+      </div>
+      <div class="hl-item">
+        <input type="text" placeholder="напр. Съдействие за ипотечен кредит" />
+        <button class="del-btn" onclick="delHL(this)" aria-label="Премахни"><i class="ti ti-x" style="font-size:15px"></i></button>
+      </div>
+    </div>
+    <button class="add-btn" onclick="addHL()"><i class="ti ti-plus"></i> Добави акцент</button>
+  </div>
+
+  <!-- 10. Цена -->
+  <div class="card">
+    <div class="sh"><i class="ti ti-currency-euro"></i> Цена и условия</div>
+    <div class="price-row">
+      <div class="f">
+        <label>Цена (€) <span class="req">*</span></label>
+        <input type="text" id="price" placeholder="напр. 141 635" />
+      </div>
+      <div class="f">
+        <label>ДДС</label>
+        <select id="vat">
+          <option value="без ДДС">без ДДС</option>
+          <option value="с ДДС">с ДДС</option>
+        </select>
+      </div>
+      <div class="f">
+        <label>Цена на м²</label>
+        <input type="text" id="pricePerSqm" readonly placeholder="авт." />
+      </div>
+    </div>
+    <div class="g2">
+      <div class="f">
+        <label>Стойност в лева</label>
+        <input type="text" id="priceBGN" readonly placeholder="авт." />
+      </div>
+      <div class="f">
+        <label>Комисионна</label>
+        <select id="commission">
+          <option value="без комисионна">Без комисионна</option>
+          <option value="1% + ДДС">1% + ДДС</option>
+          <option value="2% + ДДС">2% + ДДС</option>
+          <option value="3% + ДДС">3% + ДДС</option>
+          <option value="по договаряне">По договаряне</option>
+        </select>
+      </div>
+    </div>
+    <div class="f">
+      <label>Допълнителни условия / бележки</label>
+      <input type="text" id="priceNote" placeholder="напр. съдействие за ипотечен кредит при преференциални условия" />
+    </div>
+  </div>
+
+  <!-- 11. Контакти -->
+  <div class="card">
+    <div class="sh"><i class="ti ti-user"></i> Брокер и контакти</div>
+    <div class="g2">
+      <div class="f">
+        <label>Брокер <span class="req">*</span></label>
+        <input type="text" id="broker" placeholder="Три имена" />
+      </div>
+      <div class="f">
+        <label>Телефон <span class="req">*</span></label>
+        <input type="text" id="phone" placeholder="+359 89 XXX XXXX" />
+      </div>
+    </div>
+    <div class="g2">
+      <div class="f">
+        <label>Имейл</label>
+        <input type="text" id="email" placeholder="ime@winnersreality.bg" />
+      </div>
+      <div class="f">
+        <label>Уебсайт</label>
+        <input type="text" id="website" value="www.winnersreality.bg" />
+      </div>
+    </div>
+    <div class="g2">
+      <div class="f">
+        <label>Работно време</label>
+        <input type="text" id="workHours" value="Понеделник – Петък: 09:00 – 17:30" />
+      </div>
+      <div class="f">
+        <label>Офис адрес</label>
+        <input type="text" id="officeAddress" value="София, бул. Александър Стамболийски 84, ет. 6" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Generate -->
+  <button class="btn-gen" onclick="generate()">
+    <i class="ti ti-file-text"></i> Генерирай обявата
+  </button>
+
+  <div class="preview-box" id="prev"></div>
+
+  <button class="btn-copy" id="copyBtn" onclick="copyText()" style="display:none">
+    <i class="ti ti-copy"></i> Копирай обявата в клипборда
+  </button>
+
+  <div class="page-footer">
+    <strong>Winners Reality</strong> – Защото вашият дом заслужава най-доброто представяне.<br />
+    Инструментът е за вътрешно ползване от брокерите на Winners Reality.
+  </div>
+
+</div>
+
+<script>
+// Pill single-select
+document.querySelectorAll('#offerType .pill, #dealType .pill').forEach(p => {
+  p.addEventListener('click', function() {
+    this.closest('.pills').querySelectorAll('.pill').forEach(x => x.classList.remove('on'));
+    this.classList.add('on');
+  });
+});
+
+// Auto price calc
+function calcPrice() {
+  const eur = parseFloat((document.getElementById('price').value||'').replace(/\s/g,'').replace(',','.'));
+  const area = parseFloat((document.getElementById('areaTotal').value||'').replace(',','.'));
+  if (!isNaN(eur) && eur > 0) {
+    document.getElementById('priceBGN').value = Math.round(eur * 1.9558).toLocaleString('bg-BG') + ' лв.';
+    if (!isNaN(area) && area > 0) {
+      document.getElementById('pricePerSqm').value = Math.round(eur / area).toLocaleString('bg-BG') + ' €/м²';
+    }
+  } else {
+    document.getElementById('priceBGN').value = '';
+    document.getElementById('pricePerSqm').value = '';
+  }
+}
+document.getElementById('price').addEventListener('input', calcPrice);
+document.getElementById('areaTotal').addEventListener('input', calcPrice);
+
+function v(id) { return (document.getElementById(id)||{}).value || ''; }
+
+function checkedLabels(id) {
+  return Array.from(document.querySelectorAll('#'+id+' input:checked'))
+    .map(x => x.parentElement.textContent.trim()).filter(Boolean);
+}
+
+function addHL() {
+  const w = document.getElementById('highlights');
+  const d = document.createElement('div'); d.className = 'hl-item';
+  d.innerHTML = '<input type="text" placeholder="Нов акцент..." /><button class="del-btn" onclick="delHL(this)" aria-label="Премахни"><i class="ti ti-x" style="font-size:15px"></i></button>';
+  w.appendChild(d);
+}
+
+function delHL(btn) {
+  if (document.querySelectorAll('.hl-item').length > 1) btn.closest('.hl-item').remove();
+}
+
+function getHL() {
+  return Array.from(document.querySelectorAll('.hl-item input')).map(i => i.value.trim()).filter(Boolean);
+}
+
+function generate() {
+  const offerLabel = document.querySelector('#offerType .pill.on')?.dataset.val || 'ОФЕРТА';
+  const dealLabel  = document.querySelector('#dealType .pill.on')?.dataset.val  || 'Продава';
+
+  const propType   = v('propType')  || '[Тип имот]';
+  const city       = v('city')      || '[Град]';
+  const district   = v('district')  || '[Квартал]';
+  const complex    = v('complex');
+  const mainPerk   = v('mainPerk');
+  const areaTotal  = v('areaTotal');
+  const areaNet    = v('areaNet');
+  const areaCommon = v('areaCommon');
+  const areaStorage= v('areaStorage');
+  const floor      = v('floor');
+  const totalFloors= v('totalFloors');
+  const exposure   = v('exposure');
+  const constType  = v('constType');
+  const buildYear  = v('buildYear');
+  const totalApts  = v('totalApts');
+  const actStage   = v('actStage');
+  const actDate    = v('actDate');
+  const buildMat   = v('buildMaterials');
+  const layout     = v('layout');
+  const bedrooms   = v('bedrooms');
+  const terraces   = v('terraces');
+  const bathrooms  = v('bathrooms');
+  const finish     = v('finish');
+  const heating    = v('heating');
+  const building   = v('building');
+  const area       = v('area');
+  const distances  = v('distances');
+  const parking    = v('parking');
+  const complexApts= v('complexApts');
+  const price      = v('price') || '[цена]';
+  const vat        = v('vat');
+  const commission = v('commission');
+  const priceNote  = v('priceNote');
+  const broker     = v('broker') || '[Брокер]';
+  const phone      = v('phone')  || '[тел.]';
+  const email      = v('email');
+  const website    = v('website');
+  const workHours  = v('workHours');
+  const officeAddr = v('officeAddress');
+  const ppm        = document.getElementById('pricePerSqm').value;
+  const bgn        = document.getElementById('priceBGN').value;
+
+  const aptF   = checkedLabels('aptFeatures');
+  const bldF   = checkedLabels('bldFeatures');
+  const nearby = checkedLabels('nearbyFeatures');
+  const hls    = getHL();
+
+  const loc = [city, district].filter(Boolean).join(', ');
+  const complexPart = complex ? ` в ${complex}` : '';
+
+  let areaLine = areaTotal ? `${areaTotal} м²` : '';
+  const ap = [];
+  if (areaNet)    ap.push(`чиста: ${areaNet} м²`);
+  if (areaCommon) ap.push(`общи части: ${areaCommon} м²`);
+  if (areaStorage)ap.push(`склад: ${areaStorage} м²`);
+  if (ap.length)  areaLine += ` (${ap.join(' | ')})`;
+
+  const floorLine = floor && totalFloors ? `${floor} от ${totalFloors}` : floor;
+  const buildInfo = [constType, buildYear].filter(Boolean).join(', ');
+  const actInfo   = [actStage, actDate ? `въвеждане: ${actDate}` : ''].filter(Boolean).join(' – ');
+
+  let params = '';
+  if (floorLine)  params += `* Етаж: ${floorLine}\n`;
+  if (areaLine)   params += `* Площ: ${areaLine}\n`;
+  if (ppm)        params += `* Цена на м²: ${ppm}\n`;
+  if (exposure)   params += `* Изложение: ${exposure}\n`;
+  if (heating)    params += `* Отопление: ${heating}\n`;
+  if (finish)     params += `* Завършеност: ${finish}\n`;
+  if (buildInfo)  params += `* Строителство: ${buildInfo}\n`;
+  if (buildMat)   params += `* Материали: ${buildMat}\n`;
+  if (actInfo)    params += `* Акт: ${actInfo}\n`;
+  if (totalApts)  params += `* Апартаменти в сграда: ${totalApts}\n`;
+  if (bedrooms)   params += `* Спални: ${bedrooms}\n`;
+  if (terraces)   params += `* Тераси: ${terraces}\n`;
+  if (bathrooms)  params += `* Бани/WC: ${bathrooms}\n`;
+  if (parking)    params += `* Паркиране: ${parking}\n`;
+
+  const hlBlock  = hls.length ? hls.map(h=>`✅ ${h}`).join('\n') : '';
+  const aptFLine = aptF.length ? `\nУдобства в жилището: ${aptF.join(', ')}` : '';
+  const bldFLine = bldF.length ? `\nУдобства в сградата: ${bldF.join(', ')}` : '';
+  const nearbyLine = nearby.length ? `\nВ района: ${nearby.join(', ')}` : '';
+  const distLine   = distances ? `\nРазстояния: ${distances}` : '';
+  const complexInfo= complexApts ? `\nКомплексът разполага с ${complexApts} жилища.` : '';
+
+  const contacts = [`Телефон: ${phone}`, `Брокер: ${broker}`];
+  if (email)       contacts.push(`Имейл: ${email}`);
+  if (website)     contacts.push(`Уебсайт: ${website}`);
+  if (workHours)   contacts.push(`Работно време: ${workHours}`);
+  if (officeAddr)  contacts.push(`Офис: ${officeAddr}`);
+
+  const priceBlock = `Цена: ${price} € (${vat})${bgn ? ` / ${bgn}` : ''}\nКомисионна: ${commission}${priceNote ? '\n' + priceNote : ''}`;
+
+  const out = `🏠 ${offerLabel} от Winners Reality: ${dealLabel} – ${propType} в ${loc}${mainPerk ? ' – ' + mainPerk : ''}
+
+Winners Reality представя: ${propType}${complexPart} в ${loc}.
+
+📐 Параметри:
+${params.trim()}
+
+${layout ? 'Разпределение: ' + layout + '\n' : ''}
+${hlBlock ? '⭐ Акценти:\n' + hlBlock : ''}${aptFLine}${bldFLine}
+
+${building ? '🏢 Сграда и комплекс:\n' + building + complexInfo + '\n' : ''}📍 Локация:
+${area}${nearbyLine}${distLine}
+
+💰 Цена и условия:
+${priceBlock}
+
+📞 За контакт:
+${contacts.join('\n')}
+
+——————————————
+Winners Reality – Защото вашият дом заслужава най-доброто представяне.`;
+
+  const clean = out.replace(/\n{3,}/g, '\n\n').trim();
+  window._listing = clean;
+
+  const box = document.getElementById('prev');
+  box.textContent = clean;
+  box.classList.add('vis');
+  document.getElementById('copyBtn').style.display = 'flex';
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function copyText() {
+  if (!window._listing) return;
+  navigator.clipboard.writeText(window._listing).then(() => {
+    const b = document.getElementById('copyBtn');
+    b.innerHTML = '<i class="ti ti-check"></i> Копирано успешно!';
+    b.classList.add('done');
+    setTimeout(() => {
+      b.innerHTML = '<i class="ti ti-copy"></i> Копирай обявата в клипборда';
+      b.classList.remove('done');
+    }, 2500);
+  });
+}
+</script>
+</body>
+</html>
